@@ -1,0 +1,36 @@
+:root{--b:#0799e6;--bt:#0a5f9c;--k:#fcf425;--t:#141a1f;--l:#e9f3fb;--g:#b7d0e3;--e:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--l);color:var(--t);font:16px/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+.kepala{position:relative;background:var(--bt);color:#fff;padding:24px 20px 38px}
+.isi{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.logo{flex:none;width:74px;height:auto;background:#fff;border-radius:10px;padding:6px;display:block}
+h1{margin:0;font-size:1.85rem;line-height:1.1;font-weight:800}
+.sek{margin:6px 0 0;font-weight:600}
+.pita{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);width:min(430px,calc(100% - 28px));padding:9px 0;text-align:center;background:var(--k);color:var(--t);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
+.kepala.kecil{padding:14px 16px;border-bottom:6px solid var(--k)}
+.kecil .isi{max-width:1000px}.kecil .logo{width:52px;padding:4px;border-radius:8px}.kecil h1{font-size:1.3rem}
+main{max-width:480px;margin:0 auto;padding:48px 16px 40px}main.lebar{max-width:1000px;padding-top:20px}
+.kartu{background:#fff;border:1.5px solid var(--g);border-radius:12px;padding:18px;margin-bottom:20px}
+h2{font-size:1.15rem;font-weight:800;margin:0 0 8px}
+label{display:block;font-weight:600;margin:16px 0 6px}.o{font-weight:400;color:#5a6b78}
+input,textarea,select,button{font:inherit;padding:11px 12px;border-radius:8px;border:1.5px solid var(--g);background:#fff;color:inherit}
+input,textarea,select{width:100%}textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--b);outline:3px solid rgba(7,153,230,.28)}
+[aria-invalid=true]{border-color:var(--e)}
+button{background:var(--k);color:var(--t);border:2px solid var(--t);font-weight:800;cursor:pointer}
+button:hover{background:#ece300}button:focus-visible{outline:3px solid var(--b);outline-offset:3px}button:disabled{opacity:.6;cursor:wait}
+button.p{background:#fff}button.p:hover{background:var(--l)}button.s{padding:5px 10px;font-size:.88rem}
+.besar{width:100%;margin-top:10px;padding:14px;font-size:1.05rem}
+.galat{color:var(--e);min-height:1.5em;font-weight:600;margin-top:8px}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.baris input,.baris select{width:auto}.kanan{margin-left:auto}
+.gulir{overflow-x:auto;margin-top:12px;border:1.5px solid var(--g);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:820px;background:#fff}
+th,td{text-align:left;padding:9px 12px;vertical-align:top}th{background:var(--bt);color:#fff;font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#f3f9fd}td+td{border-left:1px solid #e3edf5}
+.foto{width:44px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer;display:block}
+.kosong{padding:22px;text-align:center;color:#4d5f6c}
+dialog{border:2px solid var(--t);border-radius:12px;padding:14px;text-align:center}dialog img{max-width:min(90vw,420px);display:block;margin-bottom:10px}
+.cek{width:72px;height:72px;margin:6px auto 14px;display:block}
+.tengah{text-align:center}.cat{max-width:480px;margin:0 auto;padding:0 20px 32px;text-align:center;font-size:.9rem;color:#4d5f6c}
+.daftar{list-style:none;margin:10px 0 0;padding:0}.daftar li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e3edf5}
+#qr img,#pratinjau{border:1.5px solid var(--g);background:#fff;padding:8px;border-radius:8px;display:block}#pratinjau{width:120px;height:auto;margin-top:10px}
