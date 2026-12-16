@@ -1,234 +1,71 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a5f9c">
-  <title>Admin Buku Tamu – SMA Negeri 17 Bulukumba</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --biru: #0799e6; --biru-tua: #0a5f9c; --kuning: #fcf425;
-      --tinta: #141a1f; --latar: #e9f3fb; --garis: #b7d0e3; --galat: #b3261e;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--latar); color: var(--tinta);
-      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-
-    .kepala { background: var(--biru-tua); color: #fff; border-bottom: 6px solid var(--kuning); padding: 14px 16px; }
-    .kepala-isi { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
-    .logo { width: 52px; height: auto; flex: none; background: #fff; border-radius: 8px; padding: 4px; display: block; }
-    .kepala h1 { margin: 0; font-size: 1.3rem; line-height: 1.15; font-weight: 800; }
-    .kepala p { margin: 0; font-size: .92rem; }
-
-    main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 48px; }
-    h2 { font-size: 1.15rem; font-weight: 800; margin: 0 0 6px; }
-    .kartu { background: #fff; border: 1.5px solid var(--garis); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
-
-    input, button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--garis); }
-    input:focus { border-color: var(--biru); outline: 3px solid rgba(7,153,230,.28); }
-    button { background: var(--kuning); color: var(--tinta); border: 2px solid var(--tinta); font-weight: 800; cursor: pointer; }
-    button:hover { background: #ece300; }
-    button:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
-    button.kecil { padding: 5px 10px; font-size: .88rem; }
-    button.polos { background: #fff; }
-    button.polos:hover { background: var(--latar); }
-    button:disabled { opacity: .6; cursor: wait; }
-
-    .baris { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .baris .rapat { margin-left: auto; }
-    .galat { color: var(--galat); min-height: 1.5em; font-weight: 600; margin-top: 8px; }
-    .jumlah { font-weight: 600; }
-
-    .gulir { overflow-x: auto; margin-top: 12px; border: 1.5px solid var(--garis); border-radius: 10px; }
-    table { border-collapse: collapse; width: 100%; min-width: 680px; background: #fff; }
-    th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
-    th { background: var(--biru-tua); color: #fff; font-weight: 600; white-space: nowrap; }
-    tbody tr:nth-child(even) { background: #f3f9fd; }
-    td + td { border-left: 1px solid #e3edf5; }
-    .kosong { padding: 22px; text-align: center; color: #4d5f6c; }
-
-    .qr-wadah { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; margin-top: 10px; }
-    #qr img { display: block; border: 1.5px solid var(--garis); background: #fff; padding: 8px; border-radius: 8px; }
-    #tautan { word-break: break-all; font-size: .88rem; color: #4d5f6c; margin: 8px 0 0; }
-
-    /* ---------- Poster QR: hanya muncul saat dicetak ---------- */
-    #poster { display: none; }
-    @media print {
-      @page { margin: 12mm; }
-      .kepala, main { display: none; }
-      body { background: #fff; }
-      #poster { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8mm 0; }
-      #poster * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .p-logo { width: 38mm; height: auto; display: block; }
-      #poster h1 { margin: 8mm 0 0; font-size: 34pt; line-height: 1.1; font-weight: 800; }
-      .p-sekolah { margin: 2mm 0 0; font-size: 18pt; font-weight: 600; }
-      .p-pita {
-        margin: 7mm 0 9mm; width: 120mm; padding: 3mm 0; background: var(--kuning); font-weight: 800;
-        letter-spacing: .08em; text-transform: uppercase; font-size: 14pt;
-        clip-path: polygon(0 0, 100% 0, calc(100% - 7mm) 50%, 100% 100%, 0 100%, 7mm 50%);
-      }
-      .p-ajakan { margin: 0 0 6mm; font-size: 18pt; font-weight: 600; }
-      #qrPoster img { width: 100mm; height: 100mm; display: block; }
-      .p-ket { margin: 6mm 0 0; font-size: 14pt; }
-    }
-  </style>
-</head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a5f9c">
+<title>Admin Buku Tamu – SMA Negeri 17 Bulukumba</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>#poster{display:none}@media print{@page{margin:12mm}.kepala,main,dialog{display:none!important}body{background:#fff}
+#poster{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8mm 0}#poster *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#poster .logo{width:38mm;padding:0}#poster h1{margin:8mm 0 0;font-size:34pt}.ps{margin:2mm 0 0;font-size:18pt;font-weight:600}
+.pp{margin:7mm 0 9mm;width:120mm;padding:3mm 0;background:var(--k);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14pt;clip-path:polygon(0 0,100% 0,calc(100% - 7mm) 50%,100% 100%,0 100%,7mm 50%)}
+.pa{margin:0 0 6mm;font-size:18pt;font-weight:600}#qrP img{width:100mm;height:100mm;display:block}.pk{margin:6mm 0 0;font-size:14pt}}</style></head>
 <body>
-  <header class="kepala">
-    <div class="kepala-isi">
-      <img class="logo" src="logo.jpg" alt="Lambang SMA Negeri 17 Bulukumba">
-      <div>
-        <h1>Admin Buku Tamu</h1>
-        <p id="sekolah"></p>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div id="login" class="kartu" hidden>
-      <h2>Masuk sebagai admin</h2>
-      <div class="baris">
-        <input id="email" type="email" placeholder="Email admin" aria-label="Email admin" autocomplete="username">
-        <input id="sandi" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password">
-        <button id="masuk" type="button">Masuk</button>
-      </div>
-      <div class="galat" id="galatLogin" role="alert"></div>
-    </div>
-
-    <div id="isi" hidden>
-      <div class="kartu">
-        <div class="baris">
-          <input id="tgl" type="date" aria-label="Tanggal">
-          <span class="jumlah" id="jumlah"></span>
-          <button id="keluarAkun" type="button" class="kecil polos rapat">Keluar</button>
-        </div>
-        <div class="galat" id="galat" role="alert"></div>
-        <div class="gulir">
-          <table>
-            <thead><tr><th>Jam</th><th>Nama</th><th>Instansi</th><th>No HP</th><th>Keperluan</th><th>Bertemu</th><th>Keluar</th></tr></thead>
-            <tbody id="badan"></tbody>
-          </table>
-          <div class="kosong" id="kosong" hidden>Belum ada tamu pada tanggal ini.</div>
-        </div>
-      </div>
-
-      <div class="kartu">
-        <h2>QR code untuk tamu</h2>
-        <p style="margin:0">Cetak sebagai poster, lalu tempel di pos satpam atau meja tata usaha.</p>
-        <div class="qr-wadah">
-          <div id="qr"></div>
-          <div>
-            <button id="cetak" type="button">Cetak poster QR</button>
-            <p id="tautan"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <section id="poster" aria-hidden="true">
-    <img class="p-logo" src="logo.jpg" alt="">
-    <h1>Selamat Datang</h1>
-    <p class="p-sekolah" id="posterSekolah"></p>
-    <div class="p-pita" id="posterMotto"></div>
-    <p class="p-ajakan">Silakan isi buku tamu dengan memindai kode ini</p>
-    <div id="qrPoster"></div>
-    <p class="p-ket">Arahkan kamera HP ke kode di atas</p>
-  </section>
-
+<header class="kepala kecil"><div class="isi"><img class="logo" src="logo.jpg" alt="Lambang sekolah"><div><h1>Admin Buku Tamu</h1><div id="sek"></div></div></div></header>
+<main class="lebar">
+<div id="login" class="kartu" hidden><h2>Masuk sebagai admin</h2><div class="baris">
+<input id="email" type="email" placeholder="Email admin" aria-label="Email admin" autocomplete="username"><input id="sandi" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password"><button id="masuk" type="button">Masuk</button></div><div class="galat" id="gl" role="alert"></div></div>
+<div id="isi" hidden>
+<div class="kartu"><div class="baris"><input id="tgl" type="date" aria-label="Tanggal"><input id="cari" type="search" placeholder="Cari nama, instansi, keperluan..." aria-label="Cari" style="min-width:220px"><b id="jml"></b><button id="keluarAkun" type="button" class="s p kanan">Keluar</button></div>
+<div class="galat" id="galat" role="alert"></div>
+<div class="gulir"><table><thead><tr><th>Foto</th><th>Jam</th><th>Nama</th><th>Instansi</th><th>No HP</th><th>Keperluan</th><th>Bertemu</th><th>Keluar</th><th></th></tr></thead><tbody id="badan"></tbody></table><div class="kosong" id="kosong" hidden>Tidak ada tamu yang cocok.</div></div></div>
+<div class="kartu"><h2>Rekap bulanan</h2><p style="margin:0">Unduh daftar tamu satu bulan penuh sebagai file Excel, lengkap dengan ringkasan jumlah tamu per hari.</p>
+<div class="baris"><input id="bln" type="month" aria-label="Bulan"><button id="unduh" type="button">Unduh Excel</button><span id="infoRekap"></span></div></div>
+<div class="kartu"><h2>Daftar staf yang bisa dituju</h2><p style="margin:0">Daftar ini muncul sebagai pilihan "Ingin bertemu siapa" di form tamu.</p>
+<div class="baris"><input id="stafBaru" maxlength="80" placeholder="Nama guru atau staf" aria-label="Nama staf"><button id="tambah" type="button">Tambah</button></div><ul class="daftar" id="staf"></ul></div>
+<div class="kartu"><h2>QR code untuk tamu</h2><p style="margin:0">Cetak sebagai poster, lalu tempel di pos satpam atau meja tata usaha.</p>
+<div class="baris" style="align-items:flex-start;gap:20px"><div id="qr"></div><div><button id="cetak" type="button">Cetak poster QR</button><p id="tautan" style="word-break:break-all;font-size:.88rem;color:#4d5f6c"></p></div></div></div>
+</div></main>
+<dialog id="dlg"><img id="besarFoto" alt="Foto tamu"><button class="s" id="tutup" type="button">Tutup</button></dialog>
+<section id="poster" aria-hidden="true"><img class="logo" src="logo.jpg" alt=""><h1>Selamat Datang</h1><p class="ps" id="psek"></p><div class="pp" id="pm"></div><p class="pa">Silakan isi buku tamu dengan memindai kode ini</p><div id="qrP"></div><p class="pk">Arahkan kamera HP ke kode di atas</p></section>
 <script type="module">
-  import { db, auth, NAMA_SEKOLAH, MOTTO } from "./firebase-config.js";
-  import { signInWithEmailAndPassword, signOut, onAuthStateChanged }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { collection, query, where, onSnapshot, doc, updateDoc, serverTimestamp }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const $ = id => document.getElementById(id);
-  let berhenti = null; // fungsi untuk menghentikan pantauan data
-
-  $("sekolah").textContent = NAMA_SEKOLAH;
-  $("posterSekolah").textContent = NAMA_SEKOLAH;
-  $("posterMotto").textContent = MOTTO;
-
-  const jam = ts => ts ? ts.toDate().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "";
-  const sel = teks => { const td = document.createElement("td"); td.textContent = teks || ""; return td; };
-
-  function tampil(daftar) {
-    daftar.sort((a, b) => (a.masuk?.seconds || 0) - (b.masuk?.seconds || 0));
-    $("jumlah").textContent = daftar.length + " tamu";
-    $("kosong").hidden = daftar.length > 0;
-    const badan = $("badan");
-    badan.innerHTML = "";
-    daftar.forEach(t => {
-      const tr = document.createElement("tr");
-      [jam(t.masuk), t.nama, t.instansi, t.hp, t.keperluan, t.bertemu].forEach(v => tr.appendChild(sel(v)));
-      const td = document.createElement("td");
-      if (t.keluar) {
-        td.textContent = jam(t.keluar);
-      } else {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "kecil"; b.textContent = "Tandai pulang";
-        b.addEventListener("click", async () => {
-          b.disabled = true;
-          try { await updateDoc(doc(db, "tamu", t.id), { keluar: serverTimestamp() }); }
-          catch (e) { $("galat").textContent = "Gagal menyimpan jam keluar."; b.disabled = false; }
-        });
-        td.appendChild(b);
-      }
-      tr.appendChild(td);
-      badan.appendChild(tr);
-    });
-  }
-
-  function pantau() {
-    if (berhenti) berhenti();
-    $("galat").textContent = "";
-    const q = query(collection(db, "tamu"), where("tanggal", "==", $("tgl").value));
-    berhenti = onSnapshot(q,
-      snap => tampil(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
-      () => { $("galat").textContent = "Tidak bisa membaca data. Pastikan akun ini terdaftar sebagai admin di aturan Firestore."; });
-  }
-
-  function gambarQR(wadah, alamat, ukuran) {
-    wadah.innerHTML = "";
-    const img = new Image();
-    img.alt = "QR code menuju form buku tamu";
-    img.width = img.height = ukuran;
-    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=" + encodeURIComponent(alamat);
-    wadah.appendChild(img);
-  }
-
-  function buatQR() {
-    const alamatForm = new URL("./", location.href).href;
-    gambarQR($("qr"), alamatForm, 200);
-    gambarQR($("qrPoster"), alamatForm, 380);
-    $("tautan").textContent = alamatForm;
-  }
-
-  $("masuk").addEventListener("click", async () => {
-    $("galatLogin").textContent = "";
-    try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("sandi").value); }
-    catch (e) { $("galatLogin").textContent = "Email atau kata sandi salah."; }
-  });
-
-  $("keluarAkun").addEventListener("click", () => signOut(auth));
-  $("tgl").addEventListener("change", pantau);
-  $("cetak").addEventListener("click", () => window.print());
-
-  onAuthStateChanged(auth, user => {
-    $("login").hidden = !!user;
-    $("isi").hidden = !user;
-    if (user) {
-      if (!$("tgl").value) $("tgl").value = new Date().toLocaleDateString("sv-SE");
-      pantau();
-      buatQR();
-    } else if (berhenti) {
-      berhenti(); berhenti = null;
-    }
-  });
-</script>
-</body>
-</html>
+import {db,auth,NAMA_SEKOLAH,MOTTO} from "./firebase-config.js";
+import {signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {collection,query,where,onSnapshot,getDocs,doc,updateDoc,deleteDoc,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $=i=>document.getElementById(i);let stop=null,stopStaf=null,semua=[];
+$("sek").textContent=$("psek").textContent=NAMA_SEKOLAH;$("pm").textContent=MOTTO;
+const jam=t=>t?t.toDate().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+const td=(v)=>{const c=document.createElement("td");c.textContent=v||"";return c};
+function tampil(){
+const k=$("cari").value.toLowerCase().trim(),d=semua.filter(t=>!k||[t.nama,t.instansi,t.hp,t.keperluan,t.bertemu].join(" ").toLowerCase().includes(k));
+d.sort((a,b)=>(a.masuk?.seconds||0)-(b.masuk?.seconds||0));
+$("jml").textContent=d.length+" tamu";$("kosong").hidden=d.length>0;$("badan").innerHTML="";
+d.forEach(t=>{const tr=document.createElement("tr"),f=document.createElement("td");
+if(t.foto){const i=new Image();i.src=t.foto;i.className="foto";i.alt="Foto "+t.nama;i.onclick=()=>{$("besarFoto").src=t.foto;$("dlg").showModal()};f.appendChild(i)}
+tr.appendChild(f);[jam(t.masuk),t.nama,t.instansi,t.hp,t.keperluan,t.bertemu].forEach(v=>tr.appendChild(td(v)));
+const o=document.createElement("td");
+if(t.keluar)o.textContent=jam(t.keluar);else{const b=document.createElement("button");b.className="s";b.textContent="Tandai pulang";b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"tamu",t.id),{keluar:serverTimestamp()})}catch(e){$("galat").textContent="Gagal menyimpan jam keluar.";b.disabled=false}};o.appendChild(b)}
+tr.appendChild(o);const h=document.createElement("td"),x=document.createElement("button");x.className="s p";x.textContent="Hapus";
+x.onclick=async()=>{if(confirm("Hapus data tamu "+t.nama+"? Tindakan ini tidak bisa dibatalkan."))try{await deleteDoc(doc(db,"tamu",t.id))}catch(e){$("galat").textContent="Gagal menghapus."}};
+h.appendChild(x);tr.appendChild(h);$("badan").appendChild(tr)})}
+function pantau(){if(stop)stop();$("galat").textContent="";
+stop=onSnapshot(query(collection(db,"tamu"),where("tanggal","==",$("tgl").value)),s=>{semua=s.docs.map(d=>({id:d.id,...d.data()}));tampil()},()=>{$("galat").textContent="Tidak bisa membaca data. Pastikan akun ini terdaftar sebagai admin di aturan Firestore."})}
+function pantauStaf(){if(stopStaf)stopStaf();stopStaf=onSnapshot(collection(db,"staf"),s=>{$("staf").innerHTML="";s.docs.map(d=>({id:d.id,nama:d.data().nama})).sort((a,b)=>a.nama.localeCompare(b.nama)).forEach(x=>{const li=document.createElement("li"),n=document.createElement("span"),b=document.createElement("button");n.textContent=x.nama;b.className="s p";b.textContent="Hapus";b.onclick=()=>deleteDoc(doc(db,"staf",x.id));li.append(n,b);$("staf").appendChild(li)})})}
+$("tambah").onclick=async()=>{const n=$("stafBaru").value.replace(/\s+/g," ").trim().slice(0,80);if(!n)return;await addDoc(collection(db,"staf"),{nama:n});$("stafBaru").value=""};
+$("unduh").onclick=async()=>{const b=$("bln").value;if(!b){$("infoRekap").textContent="Pilih bulan dulu.";return}
+$("infoRekap").textContent="Menyiapkan...";
+try{const s=await getDocs(query(collection(db,"tamu"),where("tanggal",">=",b+"-01"),where("tanggal","<=",b+"-31")));
+const r=s.docs.map(d=>d.data()).sort((a,c)=>(a.masuk?.seconds||0)-(c.masuk?.seconds||0));
+if(!r.length){$("infoRekap").textContent="Tidak ada tamu pada bulan ini.";return}
+const per={};r.forEach(t=>per[t.tanggal]=(per[t.tanggal]||0)+1);
+const wb=XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Tanggal","Jam masuk","Nama","Instansi","No HP","Keperluan","Bertemu","Jam keluar"],...r.map(t=>[t.tanggal,jam(t.masuk),t.nama,t.instansi,t.hp,t.keperluan,t.bertemu,jam(t.keluar)])]),"Tamu");
+XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Tanggal","Jumlah tamu"],...Object.entries(per).sort()]),"Ringkasan");
+XLSX.writeFile(wb,"buku-tamu-"+b+".xlsx");$("infoRekap").textContent=r.length+" tamu diunduh."}
+catch(e){console.error(e);$("infoRekap").textContent="Gagal mengunduh rekap."}};
+function qr(w,u,n){w.innerHTML="";const i=new Image();i.alt="QR code form buku tamu";i.width=i.height=n;i.src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data="+encodeURIComponent(u);w.appendChild(i)}
+$("masuk").onclick=async()=>{$("gl").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("sandi").value)}catch(e){$("gl").textContent="Email atau kata sandi salah."}};
+$("keluarAkun").onclick=()=>signOut(auth);$("tgl").onchange=pantau;$("cari").oninput=tampil;$("cetak").onclick=()=>print();$("tutup").onclick=()=>$("dlg").close();
+onAuthStateChanged(auth,u=>{$("login").hidden=!!u;$("isi").hidden=!u;
+if(u){const h=new Date().toLocaleDateString("sv-SE");if(!$("tgl").value)$("tgl").value=h;if(!$("bln").value)$("bln").value=h.slice(0,7);pantau();pantauStaf();const a=new URL("./",location.href).href;qr($("qr"),a,200);qr($("qrP"),a,380);$("tautan").textContent=a}
+else{if(stop){stop();stop=null}if(stopStaf){stopStaf();stopStaf=null}}});
+</script></body></html>
