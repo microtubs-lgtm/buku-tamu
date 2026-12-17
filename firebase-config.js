@@ -13,7 +13,7 @@ const firebaseConfig = {
 };
 
 export const NAMA_SEKOLAH = "SMA Negeri 17 Bulukumba";
-export const MOTTO = "Wiyata Mandala";
+export const MOTTO = "Selamat Datang";
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);

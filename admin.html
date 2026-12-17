@@ -20,25 +20,23 @@
 <div class="gulir"><table><thead><tr><th>Foto</th><th>Jam</th><th>Nama</th><th>Instansi</th><th>No HP</th><th>Keperluan</th><th>Bertemu</th><th>Keluar</th><th></th></tr></thead><tbody id="badan"></tbody></table><div class="kosong" id="kosong" hidden>Tidak ada tamu yang cocok.</div></div></div>
 <div class="kartu"><h2>Rekap bulanan</h2><p style="margin:0">Unduh daftar tamu satu bulan penuh sebagai file Excel, lengkap dengan ringkasan jumlah tamu per hari.</p>
 <div class="baris"><input id="bln" type="month" aria-label="Bulan"><button id="unduh" type="button">Unduh Excel</button><span id="infoRekap"></span></div></div>
-<div class="kartu"><h2>Daftar staf yang bisa dituju</h2><p style="margin:0">Daftar ini muncul sebagai pilihan "Ingin bertemu siapa" di form tamu.</p>
-<div class="baris"><input id="stafBaru" maxlength="80" placeholder="Nama guru atau staf" aria-label="Nama staf"><button id="tambah" type="button">Tambah</button></div><ul class="daftar" id="staf"></ul></div>
 <div class="kartu"><h2>QR code untuk tamu</h2><p style="margin:0">Cetak sebagai poster, lalu tempel di pos satpam atau meja tata usaha.</p>
 <div class="baris" style="align-items:flex-start;gap:20px"><div id="qr"></div><div><button id="cetak" type="button">Cetak poster QR</button><p id="tautan" style="word-break:break-all;font-size:.88rem;color:#4d5f6c"></p></div></div></div>
 </div></main>
 <dialog id="dlg"><img id="besarFoto" alt="Foto tamu"><button class="s" id="tutup" type="button">Tutup</button></dialog>
-<section id="poster" aria-hidden="true"><img class="logo" src="logo.jpg" alt=""><h1>Selamat Datang</h1><p class="ps" id="psek"></p><div class="pp" id="pm"></div><p class="pa">Silakan isi buku tamu dengan memindai kode ini</p><div id="qrP"></div><p class="pk">Arahkan kamera HP ke kode di atas</p></section>
+<section id="poster" aria-hidden="true"><img class="logo" src="logo.jpg" alt=""><h1>Buku Tamu</h1><p class="ps" id="psek"></p><div class="pp" id="pm"></div><p class="pa">Silakan isi buku tamu dengan memindai kode ini</p><div id="qrP"></div><p class="pk">Arahkan kamera HP ke kode di atas</p></section>
 <script type="module">
 import {db,auth,NAMA_SEKOLAH,MOTTO} from "./firebase-config.js";
 import {signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {collection,query,where,onSnapshot,getDocs,doc,updateDoc,deleteDoc,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const $=i=>document.getElementById(i);let stop=null,stopStaf=null,semua=[];
+const $=i=>document.getElementById(i);let stop=null,semua=[];
 $("sek").textContent=$("psek").textContent=NAMA_SEKOLAH;$("pm").textContent=MOTTO;
 const jam=t=>t?t.toDate().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
 const td=(v)=>{const c=document.createElement("td");c.textContent=v||"";return c};
 function tampil(){
 const k=$("cari").value.toLowerCase().trim(),d=semua.filter(t=>!k||[t.nama,t.instansi,t.hp,t.keperluan,t.bertemu].join(" ").toLowerCase().includes(k));
 d.sort((a,b)=>(a.masuk?.seconds||0)-(b.masuk?.seconds||0));
-$("jml").textContent=d.length+" tamu";$("kosong").hidden=d.length>0;$("badan").innerHTML="";
+$("jml").textContent=d.length+" tamu · "+d.filter(t=>!t.keluar).length+" belum pulang";$("kosong").hidden=d.length>0;$("badan").innerHTML="";
 d.forEach(t=>{const tr=document.createElement("tr"),f=document.createElement("td");
 if(t.foto){const i=new Image();i.src=t.foto;i.className="foto";i.alt="Foto "+t.nama;i.onclick=()=>{$("besarFoto").src=t.foto;$("dlg").showModal()};f.appendChild(i)}
 tr.appendChild(f);[jam(t.masuk),t.nama,t.instansi,t.hp,t.keperluan,t.bertemu].forEach(v=>tr.appendChild(td(v)));
@@ -49,8 +47,6 @@ x.onclick=async()=>{if(confirm("Hapus data tamu "+t.nama+"? Tindakan ini tidak b
 h.appendChild(x);tr.appendChild(h);$("badan").appendChild(tr)})}
 function pantau(){if(stop)stop();$("galat").textContent="";
 stop=onSnapshot(query(collection(db,"tamu"),where("tanggal","==",$("tgl").value)),s=>{semua=s.docs.map(d=>({id:d.id,...d.data()}));tampil()},()=>{$("galat").textContent="Tidak bisa membaca data. Pastikan akun ini terdaftar sebagai admin di aturan Firestore."})}
-function pantauStaf(){if(stopStaf)stopStaf();stopStaf=onSnapshot(collection(db,"staf"),s=>{$("staf").innerHTML="";s.docs.map(d=>({id:d.id,nama:d.data().nama})).sort((a,b)=>a.nama.localeCompare(b.nama)).forEach(x=>{const li=document.createElement("li"),n=document.createElement("span"),b=document.createElement("button");n.textContent=x.nama;b.className="s p";b.textContent="Hapus";b.onclick=()=>deleteDoc(doc(db,"staf",x.id));li.append(n,b);$("staf").appendChild(li)})})}
-$("tambah").onclick=async()=>{const n=$("stafBaru").value.replace(/\s+/g," ").trim().slice(0,80);if(!n)return;await addDoc(collection(db,"staf"),{nama:n});$("stafBaru").value=""};
 $("unduh").onclick=async()=>{const b=$("bln").value;if(!b){$("infoRekap").textContent="Pilih bulan dulu.";return}
 $("infoRekap").textContent="Menyiapkan...";
 try{const s=await getDocs(query(collection(db,"tamu"),where("tanggal",">=",b+"-01"),where("tanggal","<=",b+"-31")));
@@ -66,6 +62,6 @@ function qr(w,u,n){w.innerHTML="";const i=new Image();i.alt="QR code form buku t
 $("masuk").onclick=async()=>{$("gl").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("sandi").value)}catch(e){$("gl").textContent="Email atau kata sandi salah."}};
 $("keluarAkun").onclick=()=>signOut(auth);$("tgl").onchange=pantau;$("cari").oninput=tampil;$("cetak").onclick=()=>print();$("tutup").onclick=()=>$("dlg").close();
 onAuthStateChanged(auth,u=>{$("login").hidden=!!u;$("isi").hidden=!u;
-if(u){const h=new Date().toLocaleDateString("sv-SE");if(!$("tgl").value)$("tgl").value=h;if(!$("bln").value)$("bln").value=h.slice(0,7);pantau();pantauStaf();const a=new URL("./",location.href).href;qr($("qr"),a,200);qr($("qrP"),a,380);$("tautan").textContent=a}
-else{if(stop){stop();stop=null}if(stopStaf){stopStaf();stopStaf=null}}});
+if(u){const h=new Date().toLocaleDateString("sv-SE");if(!$("tgl").value)$("tgl").value=h;if(!$("bln").value)$("bln").value=h.slice(0,7);pantau();const a=new URL("./",location.href).href;qr($("qr"),a,200);qr($("qrP"),a,380);$("tautan").textContent=a}
+else{if(stop){stop();stop=null}}});
 </script></body></html>

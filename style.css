@@ -34,3 +34,20 @@ dialog{border:2px solid var(--t);border-radius:12px;padding:14px;text-align:cent
 .tengah{text-align:center}.cat{max-width:480px;margin:0 auto;padding:0 20px 32px;text-align:center;font-size:.9rem;color:#4d5f6c}
 .daftar{list-style:none;margin:10px 0 0;padding:0}.daftar li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e3edf5}
 #qr img,#pratinjau{border:1.5px solid var(--g);background:#fff;padding:8px;border-radius:8px;display:block}#pratinjau{width:120px;height:auto;margin-top:10px}
+/* ---- percantik ---- */
+body{background:radial-gradient(1100px 460px at 50% -140px,#cde6f8,transparent),var(--l)}
+.kepala{background:linear-gradient(155deg,#0b4f86,#0a6aae 62%,#0787cf)}
+.kepala::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 93% 16%,rgba(252,244,37,.24) 0 64px,transparent 65px),radial-gradient(circle at 5% 92%,rgba(255,255,255,.10) 0 92px,transparent 93px)}
+.isi{position:relative}.logo{width:86px;box-shadow:0 6px 16px rgba(0,0,0,.28)}.kecil .logo{width:52px;box-shadow:none}
+.kartu{border-radius:16px;border-color:#cfe0ee;box-shadow:0 12px 30px -14px rgba(10,95,156,.4)}
+label{font-size:.95rem;margin:18px 0 6px}
+.w{font-size:.7rem;font-weight:800;color:#fff;background:var(--bt);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+input,textarea,select{padding:12px 14px;border-radius:10px;background:#fbfdff}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:440px){.dua{grid-template-columns:1fr}}
+button{box-shadow:0 3px 0 var(--t);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 0 0 var(--t)}
+button.s{box-shadow:0 2px 0 var(--t)}button.s:active{transform:translateY(2px);box-shadow:none}
+.besar{font-size:1.1rem;padding:15px}
+tbody tr:hover{background:#e6f2fb}
+.cek{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cek{animation:none}button{transition:none}}

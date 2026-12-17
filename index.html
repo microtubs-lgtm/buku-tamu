@@ -8,14 +8,12 @@
 <main><div class="kartu">
 <section id="form">
 <p style="margin:0">Selamat datang. Isi data berikut sebelum bertemu petugas.</p>
-<label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" maxlength="80">
-<label for="instansi">Asal instansi <span class="o">(boleh kosong)</span></label><input id="instansi" maxlength="100">
-<label for="hp">Nomor HP <span class="o">(boleh kosong)</span></label><input id="hp" type="tel" inputmode="tel" maxlength="20">
-<label for="keperluan">Keperluan</label><textarea id="keperluan" maxlength="200"></textarea>
-<label for="pilih">Ingin bertemu siapa</label>
-<select id="pilih"><option value="">Siapa saja / petugas TU</option></select>
-<input id="lain" maxlength="80" placeholder="Ketik nama yang dituju" style="margin-top:8px" hidden>
-<label for="fotoIn">Foto <span class="o">(boleh kosong)</span></label>
+<label for="nama">Nama lengkap <span class="w">wajib</span></label><input id="nama" autocomplete="name" maxlength="80">
+<div class="dua"><div><label for="instansi">Asal instansi <span class="o">(opsional)</span></label><input id="instansi" maxlength="100"></div>
+<div><label for="hp">Nomor HP <span class="o">(opsional)</span></label><input id="hp" type="tel" inputmode="tel" maxlength="20"></div></div>
+<label for="keperluan">Keperluan <span class="w">wajib</span></label><textarea id="keperluan" maxlength="200"></textarea>
+<label for="bertemu">Ingin bertemu siapa <span class="o">(opsional)</span></label><input id="bertemu" maxlength="80" placeholder="Nama guru atau bagian yang dituju">
+<label for="fotoIn">Foto <span class="o">(opsional)</span></label>
 <input id="fotoIn" type="file" accept="image/*" capture="user"><img id="pratinjau" alt="Pratinjau foto" hidden>
 <div class="galat" id="galat" role="alert"></div>
 <button class="besar" id="kirim" type="button">Simpan kunjungan</button>
@@ -29,13 +27,10 @@
 <p class="cat">Data kunjungan hanya dapat dilihat oleh petugas sekolah.</p>
 <script type="module">
 import {db,NAMA_SEKOLAH,MOTTO} from "./firebase-config.js";
-import {collection,addDoc,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $=i=>document.getElementById(i),bersih=(v,m)=>String(v||"").replace(/\s+/g," ").trim().slice(0,m);
 let foto="";
 $("sek").textContent=NAMA_SEKOLAH;$("motto").textContent=MOTTO;
-try{(await getDocs(collection(db,"staf"))).docs.map(d=>d.data().nama).sort().forEach(n=>$("pilih").add(new Option(n,n)))}catch(e){}
-$("pilih").add(new Option("Lainnya (ketik sendiri)","__lain"));
-$("pilih").onchange=()=>{$("lain").hidden=$("pilih").value!=="__lain"};
 $("fotoIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const r=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);foto=c.toDataURL("image/jpeg",.55);$("pratinjau").src=foto;$("pratinjau").hidden=false;URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
 const tandai=(i,s)=>s?$(i).setAttribute("aria-invalid","true"):$(i).removeAttribute("aria-invalid");
 $("kirim").onclick=async()=>{
@@ -43,10 +38,10 @@ const nama=bersih($("nama").value,80),kep=bersih($("keperluan").value,200);
 tandai("nama",!nama);tandai("keperluan",!kep);
 if(!nama||!kep){$("galat").textContent="Nama dan keperluan wajib diisi.";$(!nama?"nama":"keperluan").focus();return}
 $("galat").textContent="";$("kirim").disabled=true;$("kirim").textContent="Menyimpan...";
-const p=$("pilih").value,data={nama,instansi:bersih($("instansi").value,100),hp:bersih($("hp").value,20),keperluan:kep,bertemu:p==="__lain"?bersih($("lain").value,80):p,tanggal:new Date().toLocaleDateString("sv-SE"),masuk:serverTimestamp(),keluar:null};
+const data={nama,instansi:bersih($("instansi").value,100),hp:bersih($("hp").value,20),keperluan:kep,bertemu:bersih($("bertemu").value,80),tanggal:new Date().toLocaleDateString("sv-SE"),masuk:serverTimestamp(),keluar:null};
 if(foto)data.foto=foto;
 try{await addDoc(collection(db,"tamu"),data);$("nm").textContent=nama;$("form").hidden=true;$("sukses").hidden=false}
 catch(e){console.error(e);$("galat").textContent="Gagal menyimpan. Periksa sinyal, lalu coba lagi."}
 $("kirim").disabled=false;$("kirim").textContent="Simpan kunjungan"};
-$("lagi").onclick=()=>{["nama","instansi","hp","keperluan","lain","fotoIn"].forEach(k=>$(k).value="");$("pilih").value="";$("lain").hidden=true;foto="";$("pratinjau").hidden=true;$("sukses").hidden=true;$("form").hidden=false;$("nama").focus()};
+$("lagi").onclick=()=>{["nama","instansi","hp","keperluan","bertemu","fotoIn"].forEach(k=>$(k).value="");foto="";$("pratinjau").hidden=true;$("sukses").hidden=true;$("form").hidden=false;$("nama").focus()};
 </script></body></html>
