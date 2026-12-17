@@ -37,7 +37,7 @@ dialog{border:2px solid var(--t);border-radius:12px;padding:14px;text-align:cent
 /* ---- percantik ---- */
 body{background:radial-gradient(1100px 460px at 50% -140px,#cde6f8,transparent),var(--l)}
 .kepala{background:linear-gradient(155deg,#0b4f86,#0a6aae 62%,#0787cf)}
-.kepala::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 93% 16%,rgba(252,244,37,.24) 0 64px,transparent 65px),radial-gradient(circle at 5% 92%,rgba(255,255,255,.10) 0 92px,transparent 93px)}
+.kepala::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 94% 38%,rgba(255,255,255,.11) 0 60px,transparent 61px),radial-gradient(circle at 5% 92%,rgba(255,255,255,.10) 0 92px,transparent 93px)}
 .isi{position:relative}.logo{width:86px;box-shadow:0 6px 16px rgba(0,0,0,.28)}.kecil .logo{width:52px;box-shadow:none}
 .kartu{border-radius:16px;border-color:#cfe0ee;box-shadow:0 12px 30px -14px rgba(10,95,156,.4)}
 label{font-size:.95rem;margin:18px 0 6px}
